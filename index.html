@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VigilLine | After-hours answering for independent funeral homes</title>
+<meta name="description" content="VigilLine answers your missed and after-hours calls, quotes from your own price list, and texts your on-call director right away. Built for independent funeral homes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232a3b'/%3E%3Crect x='11' y='9' width='10' height='14' rx='1' fill='%23e9b866'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Brygada+1918:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper: oklch(0.975 0.008 80);
+  --paper-2: oklch(0.945 0.014 78);
+  --line: oklch(0.86 0.018 75);
+  --ink: oklch(0.25 0.025 265);
+  --ink-2: oklch(0.42 0.02 265);
+  --night: oklch(0.24 0.035 268);
+  --night-2: oklch(0.31 0.035 268);
+  --night-ink: oklch(0.93 0.012 85);
+  --night-mute: oklch(0.76 0.02 260);
+  --lamp: oklch(0.80 0.12 75);
+  --lamp-deep: oklch(0.52 0.11 60);
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px;
+  --section: clamp(64px, 9vw, 128px);
+  --measure: 64ch;
+  --serif: "Brygada 1918", Georgia, serif;
+  --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--lamp-deep)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;letter-spacing:-0.01em;text-wrap:balance}
+h1{font-size:clamp(2.6rem, 6vw, 4.6rem)}
+h2{font-size:clamp(2rem, 3.6vw, 3rem)}
+h3{font-size:1.4rem;font-weight:600}
+p{margin:0;max-width:var(--measure)}
+.wrap{width:min(1160px, 100% - 2*clamp(20px, 5vw, 48px));margin-inline:auto}
+.eyebrow{font:700 0.8rem/1 var(--sans);letter-spacing:0.14em;text-transform:uppercase;color:var(--lamp-deep)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-sm);padding:14px 22px;border-radius:4px;font:700 1.05rem/1 var(--sans);text-decoration:none;transition:background .25s var(--ease), transform .25s var(--ease)}
+.btn-lamp{background:var(--lamp);color:var(--night)}
+.btn-lamp:hover{background:oklch(0.85 0.11 78)}
+.btn-ghost{border:1px solid currentColor;color:inherit}
+.btn-ghost:hover{background:color-mix(in oklch, currentColor 8%, transparent)}
+
+/* Header */
+header.top{position:absolute;inset:0 0 auto 0;z-index:5;color:var(--night-ink)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:var(--space-lg)}
+.brand{display:flex;align-items:center;gap:10px;font:600 1.3rem/1 var(--serif);text-decoration:none}
+.brand svg{flex:none}
+header.top nav{display:flex;gap:var(--space-lg);font-size:1rem}
+header.top nav a{text-decoration:none;opacity:.85}
+header.top nav a:hover{opacity:1;text-decoration:underline}
+@media (max-width:720px){header.top nav a:not(.nav-call){display:none}}
+
+/* Hero: night band */
+.hero{background:var(--night);color:var(--night-ink);padding:calc(var(--section) + 48px) 0 var(--section);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:color-mix(in oklch, var(--night-ink) 15%, transparent)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.hero h1{color:var(--night-ink)}
+.hero h1 em{font-style:italic;color:var(--lamp)}
+.hero .lede{margin-top:var(--space-lg);font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.65;color:var(--night-mute);max-width:52ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:var(--space-md);margin-top:var(--space-2xl)}
+.hero .demo-note{margin-top:var(--space-md);font-size:.95rem;color:var(--night-mute)}
+.hero .demo-note strong{color:var(--night-ink);font-weight:700}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* The phone / text mock */
+.notice{background:var(--night-2);border:1px solid color-mix(in oklch, var(--night-ink) 14%, transparent);border-radius:14px;padding:var(--space-lg);max-width:400px;justify-self:end;width:100%;opacity:0;transform:translateY(12px);animation:rise .9s .35s var(--ease) forwards}
+@media (max-width:900px){.notice{justify-self:start}}
+.notice-head{display:flex;justify-content:space-between;font-size:.85rem;color:var(--night-mute);padding-bottom:var(--space-md);border-bottom:1px solid color-mix(in oklch, var(--night-ink) 12%, transparent)}
+.bubble{margin-top:var(--space-md);background:var(--paper);color:var(--ink);border-radius:12px 12px 12px 4px;padding:var(--space-md);font-size:1rem;line-height:1.5}
+.bubble b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lamp-deep);margin-bottom:6px}
+.bubble dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.bubble dt{color:var(--ink-2)}
+.bubble dd{margin:0;font-weight:700}
+.notice small{display:block;margin-top:var(--space-md);font-size:.8rem;color:var(--night-mute)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Night timeline */
+.how{padding:var(--section) 0}
+.how-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:end}
+.how-head p{color:var(--ink-2)}
+@media (max-width:800px){.how-head{grid-template-columns:1fr}}
+.night{margin-top:var(--space-3xl);display:grid;grid-template-columns:repeat(4,1fr);position:relative;list-style:none;padding:0}
+.night::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line)}
+.night li{position:relative;padding-right:var(--space-xl)}
+.night .t{display:inline-block;font:600 1rem/1 var(--serif);background:var(--paper);padding:8px 12px 8px 0;position:relative}
+.night .t::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ink);margin-right:10px;vertical-align:1px}
+.night li.lit .t::before{background:var(--lamp);box-shadow:0 0 0 4px color-mix(in oklch, var(--lamp) 30%, transparent)}
+.night h3{margin-top:var(--space-lg)}
+.night p{margin-top:var(--space-sm);color:var(--ink-2);font-size:1.05rem}
+@media (max-width:900px){
+  .night{grid-template-columns:1fr;gap:var(--space-xl);padding-left:28px}
+  .night::before{left:4px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+  .night .t{padding-left:0;margin-left:-28px}
+  .night h3{margin-top:var(--space-sm)}
+}
+
+/* Prices block */
+.prices{background:var(--paper-2);padding:var(--section) 0;border-block:1px solid var(--line)}
+.prices-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+@media (max-width:860px){.prices-grid{grid-template-columns:1fr}}
+.prices p + p{margin-top:var(--space-md)}
+.prices .body{margin-top:var(--space-lg);color:var(--ink-2)}
+.quote-call{font-size:1.05rem;line-height:1.55}
+.quote-call div{padding:var(--space-md) 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:7.5rem 1fr;gap:var(--space-md)}
+.quote-call div:first-child{border-top:1px solid var(--line)}
+.quote-call span{font-weight:700;color:var(--ink-2);font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.quote-call .ai span{color:var(--lamp-deep)}
+.fine{margin-top:var(--space-lg);font-size:.95rem;color:var(--ink-2)}
+
+/* Audit */
+.audit{padding:var(--section) 0}
+.audit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
+@media (max-width:860px){.audit-grid{grid-template-columns:1fr}}
+.audit .body{margin-top:var(--space-lg);color:var(--ink-2)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:var(--space-md);padding:var(--space-lg) 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s, decimal-leading-zero);font:500 1.6rem/1 var(--serif);color:var(--lamp-deep)}
+.steps strong{display:block;font-size:1.1rem}
+.steps span{color:var(--ink-2);font-size:1.02rem}
+
+/* Pricing */
+.pricing{background:var(--night);color:var(--night-ink);padding:var(--section) 0}
+.pricing-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
+@media (max-width:860px){.pricing-grid{grid-template-columns:1fr}}
+.pricing .eyebrow{color:var(--lamp)}
+.pricing .lede{margin-top:var(--space-lg);color:var(--night-mute)}
+.rate{border:1px solid color-mix(in oklch, var(--night-ink) 20%, transparent);border-radius:10px;padding:clamp(24px,4vw,48px)}
+.rate .num{font:500 clamp(3.4rem,7vw,5.2rem)/1 var(--serif);color:var(--night-ink)}
+.rate .num small{font:400 1.2rem var(--sans);color:var(--night-mute);margin-left:6px}
+.rate .tag{margin-top:var(--space-sm);font-weight:700;color:var(--lamp)}
+.rate ul{list-style:none;padding:0;margin:var(--space-xl) 0 0;display:grid;gap:var(--space-sm)}
+.rate li{display:flex;gap:12px;color:var(--night-ink)}
+.rate li::before{content:"";flex:none;width:14px;height:1px;background:var(--lamp);margin-top:.8em}
+.rate .btn{margin-top:var(--space-xl)}
+
+/* FAQ */
+.faq{padding:var(--section) 0}
+.faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:clamp(32px,6vw,96px)}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:var(--space-lg) 2.5rem var(--space-lg) 0;font:500 1.35rem/1.3 var(--serif);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding-bottom:var(--space-lg);color:var(--ink-2)}
+details p + p{margin-top:calc(-1 * var(--space-sm))}
+
+/* Contact */
+.contact{background:var(--paper-2);border-top:1px solid var(--line);padding:var(--section) 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.contact .body{margin-top:var(--space-lg);color:var(--ink-2)}
+.contact .direct{margin-top:var(--space-xl);font-size:1.05rem}
+form{display:grid;gap:var(--space-lg)}
+label{display:grid;gap:6px;font-weight:700;font-size:.98rem}
+label .opt{font-weight:400;color:var(--ink-2)}
+input,textarea,select{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--paper);border:1px solid oklch(0.78 0.02 75);border-radius:4px;padding:12px 14px;width:100%}
+input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in oklch, var(--lamp) 60%, transparent);outline-offset:0;border-color:var(--lamp-deep)}
+textarea{min-height:120px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg)}
+@media (max-width:560px){.form-row{grid-template-columns:1fr}}
+form .btn{justify-self:start;border:0;cursor:pointer;background:var(--night);color:var(--night-ink)}
+form .btn:hover{background:var(--night-2)}
+.form-note{font-size:.92rem;color:var(--ink-2)}
+
+footer{padding:var(--space-2xl) 0;font-size:.95rem;color:var(--ink-2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-md) var(--space-2xl);justify-content:space-between}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal,.notice{opacity:1;transform:none;transition:none;animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="VigilLine home">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="11" y="8" width="10" height="16" rx="1" fill="#e9b866"/><path d="M16 8v16M11 16h10" stroke="#232a3b" stroke-width="1.2"/></svg>
+      VigilLine
+    </a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#audit">Free audit</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a class="nav-call" href="tel:+17372259188">Demo line</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" style="color:var(--lamp)">After-hours answering for independent funeral homes</p>
+      <h1 style="margin-top:var(--space-lg)">Never miss a family's call, <em>even at 2&nbsp;a.m.</em></h1>
+      <p class="lede">When you can't pick up, VigilLine answers with calm, plain words. It takes the first-call details, answers price questions from your own price list, and texts and emails your on-call director right away. Your director still makes every decision.</p>
+      <div class="ctas">
+        <a class="btn btn-lamp" href="tel:+17372259188">Call the demo line: (737) 225-9188</a>
+        <a class="btn btn-ghost" href="#audit">Get the free audit</a>
+      </div>
+      <p class="demo-note">The demo answers for <strong>Oak Hollow Funeral Home</strong>, a fictional home we made up for testing. Pretend a death has occurred, or ask what a cremation costs.</p>
+    </div>
+
+    <aside class="notice" aria-label="Example of the text your director receives">
+      <div class="notice-head"><span>Text to on-call director</span><span>2:16 AM</span></div>
+      <div class="bubble">
+        <b>First call: please call back</b>
+        <dl>
+          <dt>Caller</dt><dd>Maria (daughter)</dd>
+          <dt>Callback</dt><dd>(512) 555-0142</dd>
+          <dt>Deceased</dt><dd>James L.</dd>
+          <dt>Location</dt><dd>At home</dd>
+          <dt>Hospice</dt><dd>Yes, Hill Country</dd>
+        </dl>
+      </div>
+      <small>An example message with made-up details. The same summary arrives by email, with the full transcript.</small>
+    </aside>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="how-head reveal">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 style="margin-top:var(--space-md)">One night, one call</h2>
+      </div>
+      <p>Setup is a call-forwarding change on your phone line. Your phone rings first. VigilLine only picks up the calls you miss and the ones that come in after hours.</p>
+    </div>
+    <ol class="night reveal">
+      <li>
+        <span class="t">2:14 AM</span>
+        <h3>Your phone rings first</h3>
+        <p>Missed and after-hours calls forward to your VigilLine number. If you or your director answer, nothing else happens.</p>
+      </li>
+      <li class="lit">
+        <span class="t">2:14 AM</span>
+        <h3>VigilLine answers</h3>
+        <p>It says it is the home's virtual assistant and that the call may be recorded, then listens. It never sounds rushed.</p>
+      </li>
+      <li>
+        <span class="t">2:15 AM</span>
+        <h3>It takes the details</h3>
+        <p>Caller name and number, the name of the person who died, where they are, and whether hospice is involved. It never promises a removal time.</p>
+      </li>
+      <li class="lit">
+        <span class="t">2:16 AM</span>
+        <h3>Your director hears right away</h3>
+        <p>An instant text and email with the summary, so your director can call the family back within minutes.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="prices">
+  <div class="wrap prices-grid">
+    <div class="reveal">
+      <p class="eyebrow">Price questions</p>
+      <h2 style="margin-top:var(--space-md)">Your prices, by phone, at any hour</h2>
+      <div class="body">
+        <p>Families shop by phone, often late at night. VigilLine reads prices only from the General Price List you give it, item by item, and offers to email the full list. If a price isn't on your list, it doesn't guess. It takes a number for your director.</p>
+        <p>This matters. In an undercover phone sweep, FTC staff found that <a href="https://www.ftc.gov/news-events/news/press-releases/2024/11/ftc-staff-issues-report-undercover-funeral-rule-phone-sweep" rel="noopener">26% of funeral homes gave no price information after hours</a> (calls made in 2023, report published November 2024).</p>
+      </div>
+    </div>
+    <div class="quote-call reveal" aria-label="Example price question">
+      <div><span>Caller</span><p>Hi, how much is a direct cremation?</p></div>
+      <div class="ai"><span>VigilLine</span><p>Our direct cremation is $1,895. The full price list itemizes every service. Would you like me to email it to you?</p></div>
+      <div><span>Caller</span><p>And a casket?</p></div>
+      <div class="ai"><span>VigilLine</span><p>Casket prices aren't on the list I have. I can take your number and the director will give you exact prices.</p></div>
+      <p class="fine">Prices shown are from the fictional Oak Hollow demo home.</p>
+    </div>
+  </div>
+</section>
+
+<section class="audit" id="audit">
+  <div class="wrap audit-grid">
+    <div class="reveal">
+      <p class="eyebrow">Free, no obligation</p>
+      <h2 style="margin-top:var(--space-md)">The Phone-Price Readiness Audit</h2>
+      <p class="body">Find out what a family hears when they call you after hours and ask about prices. We check the same things the FTC's phone sweep looked at, and you get a one-page scorecard to keep, whether or not you ever use VigilLine.</p>
+      <p style="margin-top:var(--space-xl)"><a class="btn btn-ghost" href="#contact">Ask for my audit</a></p>
+    </div>
+    <ol class="steps reveal">
+      <li><div><strong>We review your website price list</strong><span>Is your General Price List easy to find, and is it current?</span></div></li>
+      <li><div><strong>One after-hours test call, with your permission</strong><span>Only if you say yes. The call opens with a recording notice.</span></div></li>
+      <li><div><strong>You get a one-page scorecard</strong><span>Were prices given? Itemized? Was a callback needed? Did they match your list?</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap pricing-grid">
+    <div class="reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2 style="margin-top:var(--space-md)">One flat monthly price</h2>
+      <p class="lede">Try it live on your own number for 14 days, free. If it isn't earning its keep, turn off call forwarding and you're done.</p>
+    </div>
+    <div class="rate reveal">
+      <div class="num">$99<small>/month</small></div>
+      <p class="tag">Founding rate for the first 20 homes</p>
+      <p style="margin-top:var(--space-sm);color:var(--night-mute)">After the first 20 homes, the rate is $149/month.</p>
+      <ul>
+        <li>14-day free pilot on your own line</li>
+        <li>Answers missed and after-hours calls</li>
+        <li>Instant text and email to your on-call director</li>
+        <li>Price answers from your own price list</li>
+        <li>Month to month. Cancel anytime.</li>
+      </ul>
+      <a class="btn btn-lamp" href="#contact">Start a free pilot</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <p class="eyebrow">Questions</p>
+      <h2 style="margin-top:var(--space-md)">What directors ask us</h2>
+    </div>
+    <div class="reveal">
+      <details>
+        <summary>Families want a human. Why would I use AI?</summary>
+        <p>We agree that a family should reach a person whenever possible. That's why your phone rings first. VigilLine only answers when you miss the call or the call comes in after hours, which today probably goes to voicemail. It tells callers it is a virtual assistant, and its job is to get a human (your director) calling them back fast.</p>
+      </details>
+      <details>
+        <summary>Will it ever send someone to pick up the deceased?</summary>
+        <p>No. Removals are always handled by your director. VigilLine takes the details, tells the family the director will call back, and alerts your director. It never dispatches anyone and never promises a pickup time.</p>
+      </details>
+      <details>
+        <summary>What happens to the call recordings and details?</summary>
+        <p>Callers are told the call may be recorded. Recordings, transcripts and summaries are used only to run your line and are shared only with your home. We don't sell or share them, and we delete them when you ask or when you cancel.</p>
+      </details>
+      <details>
+        <summary>Will it quote the wrong price?</summary>
+        <p>It quotes only what is on the price list you give us. If something isn't on the list, it says so and takes a number for your director. When your prices change, send us the new list and we update it.</p>
+      </details>
+      <details>
+        <summary>Do I keep my phone number?</summary>
+        <p>Yes. Families keep calling the number they already know. You turn on conditional call forwarding (no-answer and after-hours) with your phone carrier, and we help you set it up.</p>
+      </details>
+      <details>
+        <summary>What if a caller is in crisis?</summary>
+        <p>If a caller sounds in danger or mentions harming themselves, VigilLine tells them to call 911, or 988 for the Suicide and Crisis Lifeline, and flags the call to your director.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Get in touch</p>
+      <h2 style="margin-top:var(--space-md)">Ask for an audit or a free pilot</h2>
+      <p class="body">Tell us a little about your home. We'll reply by email, usually within one business day.</p>
+      <p class="direct">Or email us directly:<br><a href="mailto:avinash+funeral@brimstonepartner.com">avinash+funeral@brimstonepartner.com</a></p>
+    </div>
+    <form id="contact-form" class="reveal" novalidate>
+      <div class="form-row">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Funeral home<input name="home" autocomplete="organization" required></label>
+      </div>
+      <div class="form-row">
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>I'm interested in
+        <select name="interest">
+          <option>The free Phone-Price Readiness Audit</option>
+          <option>A 14-day free pilot</option>
+          <option>Just a question</option>
+        </select>
+      </label>
+      <label><span>Anything else <span class="opt">(optional)</span></span><textarea name="msg"></textarea></label>
+      <button class="btn" type="submit">Open my email to send</button>
+      <p class="form-note" id="form-note" aria-live="polite">This opens your email app with your note filled in. Nothing is sent until you press send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>VigilLine is a service of Brimstone Partner.</span>
+    <span><a href="mailto:avinash+funeral@brimstonepartner.com">avinash+funeral@brimstonepartner.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+document.getElementById('contact-form').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var f=ev.target, note=document.getElementById('form-note');
+  var missing=['name','home','email'].filter(function(n){return !f[n].value.trim()});
+  if(missing.length||!f.email.checkValidity()){
+    note.textContent='Please add your name, your funeral home, and a valid email address.';
+    (f[missing[0]]||f.email).focus();return;
+  }
+  var body='Name: '+f.name.value+'\nFuneral home: '+f.home.value+'\nEmail: '+f.email.value+'\nPhone: '+(f.phone.value||'-')+'\nInterested in: '+f.interest.value+'\n\n'+(f.msg.value||'');
+  location.href='mailto:avinash+funeral@brimstonepartner.com?subject='+encodeURIComponent('VigilLine: '+f.interest.value+' ('+f.home.value+')')+'&body='+encodeURIComponent(body);
+  note.textContent='Your email app should open now. If it did not, email avinash+funeral@brimstonepartner.com directly.';
+});
+</script>
+</body>
+</html>
